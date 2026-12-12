@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOPA Logo Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5d6877;
+    --line: #e3e7ec;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f5fa8;
+    --accent-soft: #e8f0fa;
+    --dark-tile: #1d2530;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 24px 20px;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
+  .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    margin-top: 20px;
+  }
+  .search {
+    flex: 1 1 260px; max-width: 380px;
+    padding: 10px 14px; font: inherit; font-size: 0.95rem;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+  }
+  .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 0.85rem; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  main { padding: 24px; }
+  .group-title {
+    font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 28px 0 12px;
+  }
+  .group-title:first-child { margin-top: 0; }
+  .grid {
+    display: grid; gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .preview {
+    height: 190px; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: #fff; border-bottom: 1px solid var(--line);
+    transition: background-color .15s;
+  }
+  .preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .preview.dark { background: var(--dark-tile); }
+  .preview.checker {
+    background-color: #fff;
+    background-image:
+      linear-gradient(45deg, #e6e9ed 25%, transparent 25%),
+      linear-gradient(-45deg, #e6e9ed 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e6e9ed 75%),
+      linear-gradient(-45deg, transparent 75%, #e6e9ed 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  .no-preview { color: var(--muted); font-size: 0.85rem; }
+
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .name { font-weight: 600; font-size: 1.02rem; margin: 0; }
+  .program { font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .label { font-size: 0.75rem; color: var(--muted); margin-right: 2px; }
+  .seg {
+    border: 1px solid var(--line); background: #fff; padding: 4px 10px; border-radius: 6px;
+    font: inherit; font-size: 0.8rem; cursor: pointer; color: var(--ink);
+  }
+  .seg[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .bgdot { width: 22px; height: 22px; padding: 0; border-radius: 50%; }
+  .bgdot.light { background: #fff; }
+  .bgdot.dark { background: var(--dark-tile); }
+  .bgdot.checker { background: conic-gradient(#ccc 25%, #fff 0 50%, #ccc 0 75%, #fff 0); }
+  .bgdot[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .downloads { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dl {
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none; color: #fff; background: var(--accent);
+    padding: 6px 11px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+  }
+  .dl:hover { background: #174a84; }
+  .dl small { font-weight: 400; opacity: .85; }
+  .copy {
+    border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 10px;
+    font: inherit; font-size: 0.8rem; cursor: pointer; color: var(--muted);
+  }
+  .notes { font-size: 0.85rem; color: var(--muted); margin: 0; border-top: 1px dashed var(--line); padding-top: 10px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 60px 20px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 10px 24px 36px; }
+  footer a { color: var(--muted); }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem;
+    opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>VOPA Logo Library</h1>
+    <p class="sub">Approved, high-quality logos. Use SVG for print and design work and PNG for documents and slides.</p>
+    <div class="toolbar">
+      <input id="q" class="search" type="search" placeholder="Search logos…" aria-label="Search logos">
+      <div id="groups" class="chips" role="group" aria-label="Filter by group"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="list"></div>
+</main>
+
+<footer>
+  <div id="updated"></div>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const state = { data: [], group: "All", q: "" };
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function fmtBytes(b) {
+  if (b == null) return "";
+  if (b < 1024) return b + " B";
+  if (b < 1048576) return Math.round(b / 1024) + " KB";
+  return (b / 1048576).toFixed(1) + " MB";
+}
+function absUrl(path) { return new URL(path, location.href).href; }
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function renderGroups() {
+  const groups = ["All", ...new Set(state.data.map(l => l.group))];
+  document.getElementById("groups").innerHTML = groups.map(g =>
+    `<button class="chip" aria-pressed="${g === state.group}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+}
+
+function matches(l) {
+  if (state.group !== "All" && l.group !== state.group) return false;
+  if (!state.q) return true;
+  const hay = [l.name, l.group, l.program, l.notes, ...(l.tags || []), ...l.variants.map(v => v.label)].join(" ").toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+function cardHtml(l, i) {
+  const variantBtns = l.variants.length > 1
+    ? `<div class="row"><span class="label">Version</span>${l.variants.map((v, j) =>
+        `<button class="seg" data-act="variant" data-i="${i}" data-j="${j}" aria-pressed="${j === 0}">${esc(v.label)}</button>`).join("")}</div>`
+    : "";
+  return `
+  <article class="card" data-i="${i}">
+    <div class="preview"></div>
+    <div class="body">
+      <div class="title-row">
+        <h3 class="name">${esc(l.name)}</h3>
+        ${l.program ? `<span class="program">${esc(l.program)}</span>` : ""}
+      </div>
+      ${variantBtns}
+      <div class="row"><span class="label">Background</span>
+        <button class="seg bgdot light" title="White background" aria-label="White background" data-act="bg" data-bg="light"></button>
+        <button class="seg bgdot dark" title="Dark background" aria-label="Dark background" data-act="bg" data-bg="dark"></button>
+        <button class="seg bgdot checker" title="Show transparency" aria-label="Show transparency" data-act="bg" data-bg="checker"></button>
+      </div>
+      <div class="downloads"></div>
+      ${l.notes ? `<p class="notes">${esc(l.notes)}</p>` : ""}
+    </div>
+  </article>`;
+}
+
+function showVariant(card, l, j, bg) {
+  const v = l.variants[j];
+  card.dataset.j = j;
+  const prev = card.querySelector(".preview");
+  const useBg = bg || (v.dark_background ? "dark" : "light");
+  prev.className = "preview " + (useBg === "light" ? "" : useBg);
+  card.querySelectorAll('[data-act="bg"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.bg === useBg));
+  prev.innerHTML = v.preview
+    ? `<img src="${esc(v.preview)}" alt="${esc(l.name)} – ${esc(v.label)}" loading="lazy">`
+    : `<span class="no-preview">No preview (download to view)</span>`;
+  const files = v.files.map(f => {
+    const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
+    return `<a class="dl" href="${esc(f.path)}" download>${esc(f.format)} <small>${esc(dims)}</small></a>`;
+  }).join("");
+  const copyTarget = (v.files.find(f => f.format === "PNG") || v.files[0]).path;
+  card.querySelector(".downloads").innerHTML = files +
+    `<button class="copy" data-act="copy" data-path="${esc(copyTarget)}" title="Copy a direct link to this file">Copy link</button>`;
+}
+
+function render() {
+  const list = document.getElementById("list");
+  const shown = state.data.map((l, i) => [l, i]).filter(([l]) => matches(l));
+  if (!shown.length) {
+    list.innerHTML = `<div class="empty">No logos match your search.</div>`;
+    return;
+  }
+  const byGroup = {};
+  shown.forEach(([l, i]) => (byGroup[l.group] ||= []).push([l, i]));
+  list.innerHTML = Object.entries(byGroup).map(([g, items]) =>
+    `<h2 class="group-title">${esc(g)}</h2><div class="grid">${items.map(([l, i]) => cardHtml(l, i)).join("")}</div>`
+  ).join("");
+  list.querySelectorAll(".card").forEach(card => showVariant(card, state.data[card.dataset.i], 0));
+}
+
+document.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (chip) { state.group = chip.dataset.g; renderGroups(); render(); return; }
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const card = btn.closest(".card");
+  const l = state.data[card.dataset.i];
+  if (btn.dataset.act === "variant") {
+    card.querySelectorAll('[data-act="variant"]').forEach(b => b.setAttribute("aria-pressed", b === btn));
+    showVariant(card, l, +btn.dataset.j);
+  } else if (btn.dataset.act === "bg") {
+    showVariant(card, l, +card.dataset.j, btn.dataset.bg);
+  } else if (btn.dataset.act === "copy") {
+    const url = absUrl(btn.dataset.path);
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(() => toast("Link copied"))
+      .catch(() => window.prompt("Copy this link:", url));
+  }
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+
+fetch("logos.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => {
+    state.data = d.logos || [];
+    renderGroups(); render();
+    if (d.generated_at) {
+      const dt = new Date(d.generated_at);
+      document.getElementById("updated").textContent =
+        `${d.count} logo${d.count === 1 ? "" : "s"} · last updated ${dt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`;
+    }
+  })
+  .catch(() => {
+    document.getElementById("list").innerHTML =
+      `<div class="empty">Couldn't load the logo list (logos.json). If you just added logos, wait a minute and refresh.</div>`;
+  });
+</script>
+</body>
+</html>
