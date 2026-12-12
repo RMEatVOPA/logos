@@ -1,5 +1,30 @@
 {
-  "generated_at": "2026-12-12T17:37:45+00:00",
-  "count": 0,
-  "logos": []
+  "generated_at": "2026-12-12T18:17:35+00:00",
+  "count": 1,
+  "logos": [
+    {
+      "id": "VOPA/vopa-main",
+      "group": "VOPA",
+      "name": "Vopa Main",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "color",
+          "label": "Color",
+          "dark_background": false,
+          "preview": "logos/VOPA/vopa-main/vopa_color.jpg",
+          "files": [
+            {
+              "format": "JPG",
+              "path": "logos/VOPA/vopa-main/vopa_color.jpg",
+              "bytes": 34188
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
