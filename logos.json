@@ -1,7 +1,189 @@
 {
-  "generated_at": "2026-12-14T05:31:00+00:00",
-  "count": 1,
+  "generated_at": "2026-12-14T05:39:26+00:00",
+  "count": 9,
   "logos": [
+    {
+      "id": "VOPA/Bajaj-finserv",
+      "group": "VOPA",
+      "name": "Bajaj Finserv",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/Bajaj-finserv/bajaj-finserv.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/Bajaj-finserv/bajaj-finserv.png",
+              "bytes": 28623,
+              "width": 800,
+              "height": 399
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/NIPUN Bharat",
+      "group": "VOPA",
+      "name": "Nipun Bharat",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/NIPUN Bharat/nipun-bharat-logo.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/NIPUN Bharat/nipun-bharat-logo.png",
+              "bytes": 108150,
+              "width": 600,
+              "height": 600
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/NM",
+      "group": "VOPA",
+      "name": "Nm",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/NM/nipun-maharashtra.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/NM/nipun-maharashtra.png",
+              "bytes": 119646,
+              "width": 365,
+              "height": 377
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/SCERTM",
+      "group": "VOPA",
+      "name": "Scertm",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/SCERTM/SCERTM.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/SCERTM/SCERTM.png",
+              "bytes": 456135,
+              "width": 775,
+              "height": 741
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/SYM",
+      "group": "VOPA",
+      "name": "Sym",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/SYM/SYM logo.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/SYM/SYM logo.png",
+              "bytes": 1236487,
+              "width": 1766,
+              "height": 1766
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/TDD",
+      "group": "VOPA",
+      "name": "Tdd",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/TDD/TDD.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/TDD/TDD.png",
+              "bytes": 135895,
+              "width": 400,
+              "height": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/V-School",
+      "group": "VOPA",
+      "name": "V School",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/V-School/v-school.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/V-School/v-school.png",
+              "bytes": 69812,
+              "width": 406,
+              "height": 458
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "VOPA/VOPA",
       "group": "VOPA",
@@ -23,6 +205,32 @@
               "bytes": 1065516,
               "width": 2291,
               "height": 1197
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/VOPA Circle(small)",
+      "group": "VOPA",
+      "name": "VOPA Circle(Small)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 999,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/VOPA Circle(small)/VOPA circle logo.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/VOPA Circle(small)/VOPA circle logo.png",
+              "bytes": 237872,
+              "width": 669,
+              "height": 650
             }
           ]
         }
