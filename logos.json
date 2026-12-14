@@ -1,26 +1,28 @@
 {
-  "generated_at": "2026-12-12T18:17:35+00:00",
+  "generated_at": "2026-12-14T04:39:33+00:00",
   "count": 1,
   "logos": [
     {
-      "id": "VOPA/vopa-main",
+      "id": "VOPA/VOPA",
       "group": "VOPA",
-      "name": "Vopa Main",
+      "name": "Vopa",
       "program": "",
       "notes": "",
       "tags": [],
       "order": 999,
       "variants": [
         {
-          "variant": "color",
-          "label": "Color",
+          "variant": "main",
+          "label": "Main",
           "dark_background": false,
-          "preview": "logos/VOPA/vopa-main/vopa_color.jpg",
+          "preview": "logos/VOPA/VOPA/vopa-full.png",
           "files": [
             {
-              "format": "JPG",
-              "path": "logos/VOPA/vopa-main/vopa_color.jpg",
-              "bytes": 34188
+              "format": "PNG",
+              "path": "logos/VOPA/VOPA/vopa-full.png",
+              "bytes": 1065516,
+              "width": 2291,
+              "height": 1197
             }
           ]
         }
