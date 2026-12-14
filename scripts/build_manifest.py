@@ -48,9 +48,20 @@ def png_size(path):
 
 
 def pretty(text):
-    words = text.replace("-", " ").replace("_", " ").strip().split()
-    return " ".join("VOPA" if word.lower() == "vopa" else word.title() for word in words)
+    names = {
+        "bajaj finserv": "Bajaj Finserv",
+        "nipun bharat": "NIPUN Bharat",
+        "nm": "NM",
+        "scertm": "SCERTM",
+        "sym": "SYM",
+        "tdd": "TDD",
+        "vopa circle(small)": "VOPA Circle (Small)",
+        "v school": "V-School",
+        "vopa": "VOPA"
+    }
 
+    key = text.replace("-", " ").replace("_", " ").strip().lower()
+    return names.get(key, text.title())
 
 def variant_of(stem):
     return stem.rsplit("_", 1)[1].lower() if "_" in stem else "main"
