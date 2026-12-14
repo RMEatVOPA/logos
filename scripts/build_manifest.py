@@ -48,7 +48,8 @@ def png_size(path):
 
 
 def pretty(text):
-    return text.replace("-", " ").replace("_", " ").strip().title()
+    words = text.replace("-", " ").replace("_", " ").strip().split()
+    return " ".join("VOPA" if word.lower() == "vopa" else word.title() for word in words)
 
 
 def variant_of(stem):
