@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T10:24:54+00:00",
-  "count": 20,
+  "generated_at": "2026-12-15T14:01:50+00:00",
+  "count": 30,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -516,6 +516,33 @@
       ]
     },
     {
+      "id": "VOPA/balbharati",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Balbharati",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 20,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/balbharati/balbharati.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/balbharati/balbharati.png",
+              "bytes": 1332393,
+              "width": 1086,
+              "height": 1094
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "VOPA/wardha-zp",
       "group": "VOPA",
       "category": "Government",
@@ -537,6 +564,249 @@
               "bytes": 1118576,
               "width": 941,
               "height": 924
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/chandrapur-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Chandrapur Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 21,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
+              "bytes": 5559639,
+              "width": 2737,
+              "height": 2737
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/csf",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "CSF",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 22,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/csf/csf.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/csf/csf.png",
+              "bytes": 476686,
+              "width": 1237,
+              "height": 1239
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/jalgaon-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Jalgaon Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 23,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
+              "bytes": 3887407,
+              "width": 2191,
+              "height": 1634
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/kolhapur-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Kolhapur Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 24,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/kolhapur-zp/kolhapur-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/kolhapur-zp/kolhapur-zp.png",
+              "bytes": 3160925,
+              "width": 1859,
+              "height": 1859
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/mpsp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "MPSP",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 25,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/mpsp/mpsp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/mpsp/mpsp.png",
+              "bytes": 1406285,
+              "width": 1743,
+              "height": 1743
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/myca",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "MYCA",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 26,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/myca/myca.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/myca/myca.png",
+              "bytes": 759656,
+              "width": 1849,
+              "height": 1849
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/sangli-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Sangli Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 27,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/sangli-zp/sangli-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/sangli-zp/sangli-zp.png",
+              "bytes": 1585728,
+              "width": 1590,
+              "height": 1598
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/satara-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Satara Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 28,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/satara-zp/satara-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/satara-zp/satara-zp.png",
+              "bytes": 3879896,
+              "width": 1828,
+              "height": 1828
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/shikshanext",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "ShikshaNext",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 29,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/shikshanext/shikshanext.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/shikshanext/shikshanext.png",
+              "bytes": 786995,
+              "width": 2306,
+              "height": 482
             }
           ]
         }
