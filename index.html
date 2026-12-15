@@ -212,16 +212,22 @@ function showVariant(card, l, j, bg) {
   const v = l.variants[j];
   card.dataset.j = j;
   const prev = card.querySelector(".preview");
-  const useBg = bg || "checker";
+const useBg = bg || "checker";
+card.dataset.bg = useBg;
   prev.className = "preview " + (useBg === "light" ? "" : useBg);
   card.querySelectorAll('[data-act="bg"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.bg === useBg));
   prev.innerHTML = v.preview
     ? `<img src="${esc(v.preview)}" alt="${esc(l.name)} – ${esc(v.label)}" loading="lazy">`
     : `<span class="no-preview">No preview (download to view)</span>`;
   const files = v.files.map(f => {
-    const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
-    return `<a class="dl" href="${esc(f.path)}" download>${esc(f.format)} <small>${esc(dims)}</small></a>`;
-  }).join("");
+  const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
+
+  if (f.format === "PNG") {
+    return `<button class="dl" data-act="download" data-path="${esc(f.path)}">PNG <small>${esc(dims)}</small></button>`;
+  }
+
+  return `<a class="dl" href="${esc(f.path)}" download>${esc(f.format)} <small>${esc(dims)}</small></a>`;
+}).join("");
   const copyTarget = (v.files.find(f => f.format === "PNG") || v.files[0]).path;
   card.querySelector(".downloads").innerHTML = files +
     `<button class="copy" data-act="copy" data-path="${esc(copyTarget)}" title="Copy a direct link to this file">Copy link</button>`;
@@ -229,7 +235,8 @@ function showVariant(card, l, j, bg) {
 
 function render() {
   const list = document.getElementById("list");
-  const shown = state.data.map((l, i) => [l, i]).filter(([l]) => matches(l));
+  const logoName = new URLSearchParams(location.search).get("logo");
+const shown = state.data.map((l, i) => [l, i]).filter(([l]) => matches(l) && (!logoName || l.name === logoName));
   if (!shown.length) {
     list.innerHTML = `<div class="empty">No logos match your search.</div>`;
     return;
@@ -249,14 +256,48 @@ document.addEventListener("click", e => {
   if (!btn) return;
   const card = btn.closest(".card");
   const l = state.data[card.dataset.i];
+  if (btn.dataset.act === "download") {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+    const bg = card.dataset.bg || "checker";
+
+    if (bg === "light") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else if (bg === "dark") {
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    ctx.drawImage(img, 0, 0);
+
+    const link = document.createElement("a");
+    link.download = l.name + ".png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  img.src = btn.dataset.path;
+  return;
+}
   if (btn.dataset.act === "variant") {
     card.querySelectorAll('[data-act="variant"]').forEach(b => b.setAttribute("aria-pressed", b === btn));
     showVariant(card, l, +btn.dataset.j);
   } else if (btn.dataset.act === "bg") {
     showVariant(card, l, +card.dataset.j, btn.dataset.bg);
   } else if (btn.dataset.act === "copy") {
-    const url = absUrl(btn.dataset.path);
-    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    const url = new URL(location.href);
+url.searchParams.set("logo", l.name);
+url.searchParams.set("view", "image");
+url.searchParams.set("variant", card.dataset.j || "0");
+url.searchParams.set("bg", card.dataset.bg || "checker");
+    (navigator.clipboard ? navigator.clipboard.writeText(url.href) : Promise.reject())
       .then(() => toast("Link copied"))
       .catch(() => window.prompt("Copy this link:", url));
   }
@@ -267,7 +308,69 @@ fetch("logos.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     state.data = d.logos || [];
-    renderGroups(); render();
+    const imageParams = new URLSearchParams(location.search);
+
+if (imageParams.get("view") === "image") {
+  const logoName = imageParams.get("logo");
+  const logo = state.data.find(l => l.name === logoName);
+  const variant = Number(imageParams.get("variant") || 0);
+  const bg = imageParams.get("bg") || "checker";
+
+  if (logo && logo.variants[variant] && ["checker", "light", "dark"].includes(bg)) {
+    document.body.className = "image-only";
+    document.body.innerHTML = "";
+
+    const image = document.createElement("img");
+    image.src = logo.variants[variant].preview || logo.variants[variant].files[0].path;
+    image.alt = logo.name;
+
+    document.body.style.cssText = `
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: ${bg === "light" ? "#fff" : bg === "dark" ? "#000" : "white"};
+    `;
+
+    if (bg === "checker") {
+      document.body.style.backgroundImage =
+        "linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%)";
+      document.body.style.backgroundSize = "20px 20px";
+      document.body.style.backgroundPosition = "0 0,0 10px,10px -10px,-10px 0";
+    }
+
+    image.style.cssText = "max-width: 100%; max-height: 100vh; object-fit: contain;";
+    document.body.appendChild(image);
+    return;
+  }
+}
+    renderGroups();
+render();
+
+const params = new URLSearchParams(location.search);
+const logoName = params.get("logo");
+
+if (logoName) {
+  const logoIndex = state.data.findIndex(l => l.name === logoName);
+
+  if (logoIndex !== -1) {
+    const logo = state.data[logoIndex];
+    const card = document.querySelector(`.card[data-i="${logoIndex}"]`);
+
+    const variant = Number(params.get("variant") || 0);
+    const bg = params.get("bg") || "checker";
+
+    if (card && logo.variants[variant] && ["checker", "light", "dark"].includes(bg)) {
+      card.querySelectorAll('[data-act="variant"]').forEach((b, i) =>
+        b.setAttribute("aria-pressed", i === variant)
+      );
+
+      showVariant(card, logo, variant, bg);
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+}
     if (d.generated_at) {
       const dt = new Date(d.generated_at);
       document.getElementById("updated").textContent =
