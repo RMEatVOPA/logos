@@ -137,7 +137,7 @@
     <p class="sub">Approved, high-quality logos. Use SVG for print and design work and PNG for documents and slides.</p>
     <div class="toolbar">
       <input id="q" class="search" type="search" placeholder="Search logos…" aria-label="Search logos">
-      <div id="groups" class="chips" role="group" aria-label="Filter by group"></div>
+      <div id="groups" class="chips" role="group" aria-label="Filter by category"></div>
     </div>
   </div>
 </header>
@@ -152,7 +152,7 @@
 <div id="toast" class="toast" role="status"></div>
 
 <script>
-const state = { data: [], group: "All", q: "" };
+const state = { data: [], category: "All", q: "" };
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -171,15 +171,15 @@ function toast(msg) {
 }
 
 function renderGroups() {
-  const groups = ["All", ...new Set(state.data.map(l => l.group))];
-  document.getElementById("groups").innerHTML = groups.map(g =>
-    `<button class="chip" aria-pressed="${g === state.group}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  const categories = ["All", "VOPA", "Programme", "Government", "Funder"];
+  document.getElementById("groups").innerHTML = categories.map(category =>
+    `<button class="chip" aria-pressed="${category === state.category}" data-category="${esc(category)}">${esc(category)}</button>`).join("");
 }
 
 function matches(l) {
-  if (state.group !== "All" && l.group !== state.group) return false;
+  if (state.category !== "All" && l.category !== state.category) return false;
   if (!state.q) return true;
-  const hay = [l.name, l.group, l.program, l.notes, ...(l.tags || []), ...l.variants.map(v => v.label)].join(" ").toLowerCase();
+  const hay = [l.name, l.group, l.category, l.program, l.notes, ...(l.tags || []), ...l.variants.map(v => v.label)].join(" ").toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
@@ -234,17 +234,17 @@ function render() {
     list.innerHTML = `<div class="empty">No logos match your search.</div>`;
     return;
   }
-  const byGroup = {};
-  shown.forEach(([l, i]) => (byGroup[l.group] ||= []).push([l, i]));
-  list.innerHTML = Object.entries(byGroup).map(([g, items]) =>
-    `<h2 class="group-title">${esc(g)}</h2><div class="grid">${items.map(([l, i]) => cardHtml(l, i)).join("")}</div>`
-  ).join("");
+  const byCategory = {};
+shown.forEach(([l, i]) => (byCategory[l.category] ||= []).push([l, i]));
+list.innerHTML = Object.entries(byCategory).map(([category, items]) =>
+  `<h2 class="group-title">${esc(category)}</h2><div class="grid">${items.map(([l, i]) => cardHtml(l, i)).join("")}</div>`
+).join("");
   list.querySelectorAll(".card").forEach(card => showVariant(card, state.data[card.dataset.i], 0));
 }
 
 document.addEventListener("click", e => {
   const chip = e.target.closest(".chip");
-  if (chip) { state.group = chip.dataset.g; renderGroups(); render(); return; }
+  if (chip) { state.category = chip.dataset.category; renderGroups(); render(); return; }
   const btn = e.target.closest("[data-act]");
   if (!btn) return;
   const card = btn.closest(".card");

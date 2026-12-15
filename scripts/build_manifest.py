@@ -132,6 +132,7 @@ def build():
             logos.append({
                 "id": f"{group_dir.name}/{logo_dir.name}",
                 "group": info.get("group", group_dir.name),
+                "category": info.get("category", ""),
                 "name": info.get("name", pretty(logo_dir.name)),
                 "program": info.get("program", ""),
                 "notes": info.get("notes", ""),
