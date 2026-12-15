@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:02:05+00:00",
+  "generated_at": "2026-12-15T14:05:27+00:00",
   "count": 30,
   "logos": [
     {
@@ -707,7 +707,7 @@
     {
       "id": "VOPA/myca",
       "group": "VOPA",
-      "category": "Funder",
+      "category": "Programme",
       "name": "MYCA",
       "program": "",
       "notes": "",
@@ -788,7 +788,7 @@
     {
       "id": "VOPA/shikshanext",
       "group": "VOPA",
-      "category": "Funder",
+      "category": "Programme",
       "name": "ShikshaNext",
       "program": "",
       "notes": "",
