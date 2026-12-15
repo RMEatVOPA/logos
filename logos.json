@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T05:58:22+00:00",
-  "count": 9,
+  "generated_at": "2026-12-15T09:44:46+00:00",
+  "count": 20,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -240,6 +240,303 @@
               "bytes": 28623,
               "width": 800,
               "height": 399
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/act",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Act",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 10,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/act/act.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/act/act.png",
+              "bytes": 212571,
+              "width": 1080,
+              "height": 1080
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/cegis",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Cegis",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 11,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/cegis/cegis.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/cegis/cegis.png",
+              "bytes": 42114,
+              "width": 3509,
+              "height": 1073
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/koita",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Koita",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 12,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/koita/koita.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/koita/koita.png",
+              "bytes": 1126370,
+              "width": 2756,
+              "height": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/morde",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Morde",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 13,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/morde/morde.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/morde/morde.png",
+              "bytes": 992198,
+              "width": 2834,
+              "height": 1040
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/nocil",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Nocil",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 14,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/nocil/nocil.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/nocil/nocil.png",
+              "bytes": 1395563,
+              "width": 3497,
+              "height": 1944
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/trst",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Trst",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 15,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/trst/trst.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/trst/trst.png",
+              "bytes": 18231,
+              "width": 1322,
+              "height": 317
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/maharashtra-government",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Maharashtra-Government",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 16,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/maharashtra-government/maharashtra-government.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/maharashtra-government/maharashtra-government.png",
+              "bytes": 8417226,
+              "width": 2872,
+              "height": 2816
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/beed-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Beed-Zp",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 17,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/beed-zp/beed-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/beed-zp/beed-zp.png",
+              "bytes": 859328,
+              "width": 907,
+              "height": 871
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/ratnagiri-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Ratnagiri-Zp",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 18,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/ratnagiri-zp/ratnagiri-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/ratnagiri-zp/ratnagiri-zp.png",
+              "bytes": 1062947,
+              "width": 961,
+              "height": 927
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/thane-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Thane-Zp",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 19,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/thane-zp/thane-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/thane-zp/thane-zp.png",
+              "bytes": 924379,
+              "width": 863,
+              "height": 863
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/wardha-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Wardha-Zp",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 20,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/wardha-zp/wardha-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/wardha-zp/wardha-zp.png",
+              "bytes": 1118576,
+              "width": 941,
+              "height": 924
             }
           ]
         }
