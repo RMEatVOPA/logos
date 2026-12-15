@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:05:38+00:00",
+  "generated_at": "2026-12-15T14:27:47+00:00",
   "count": 30,
   "logos": [
     {
@@ -249,7 +249,7 @@
       "id": "VOPA/act",
       "group": "VOPA",
       "category": "Funder",
-      "name": "ACT",
+      "name": "ACT Grants",
       "program": "",
       "notes": "",
       "tags": [],
@@ -330,7 +330,7 @@
       "id": "VOPA/morde",
       "group": "VOPA",
       "category": "Funder",
-      "name": "morde",
+      "name": "Morde",
       "program": "",
       "notes": "",
       "tags": [],
