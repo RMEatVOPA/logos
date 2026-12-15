@@ -198,10 +198,10 @@ function cardHtml(l, i) {
       </div>
       ${variantBtns}
       <div class="row"><span class="label">Background</span>
-        <button class="seg bgdot light" title="White background" aria-label="White background" data-act="bg" data-bg="light"></button>
-        <button class="seg bgdot dark" title="Dark background" aria-label="Dark background" data-act="bg" data-bg="dark"></button>
-        <button class="seg bgdot checker" title="Show transparency" aria-label="Show transparency" data-act="bg" data-bg="checker"></button>
-      </div>
+  <button class="seg bgdot checker" title="Transparent background" aria-label="Transparent background" data-act="bg" data-bg="checker"></button>
+  <button class="seg bgdot light" title="White background" aria-label="White background" data-act="bg" data-bg="light"></button>
+  <button class="seg bgdot dark" title="Black background" aria-label="Black background" data-act="bg" data-bg="dark"></button>
+</div>
       <div class="downloads"></div>
       ${l.notes ? `<p class="notes">${esc(l.notes)}</p>` : ""}
     </div>
@@ -212,7 +212,7 @@ function showVariant(card, l, j, bg) {
   const v = l.variants[j];
   card.dataset.j = j;
   const prev = card.querySelector(".preview");
-  const useBg = bg || (v.dark_background ? "dark" : "light");
+  const useBg = bg || "checker";
   prev.className = "preview " + (useBg === "light" ? "" : useBg);
   card.querySelectorAll('[data-act="bg"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.bg === useBg));
   prev.innerHTML = v.preview
