@@ -4,20 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOPA Logo Library</title>
+<link rel="icon" href="logos/VOPA/VOPA%20Circle(small)/VOPA%20circle%20logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1b2430;
-    --muted: #5d6877;
-    --line: #e3e7ec;
-    --bg: #f6f7f9;
+    /* VOPA brand colours (sampled from the VOPA circle logo) */
+    --pink:   #cd3e6d;
+    --yellow: #f0b748;
+    --green:  #93c23f;
+    --blue:   #13abde;
+    --pink-dark:  #a82d56;
+    --blue-dark:  #0a7ca3;
+    --green-dark: #5f8a1c;
+    --yellow-dark:#a8740f;
+
+    --ink: #2f3337;
+    --muted: #6a7078;
+    --line: #ebe7e2;
+    --bg: #faf8f5;
     --card: #ffffff;
-    --accent: #1f5fa8;
-    --accent-soft: #e8f0fa;
-    --dark-tile: #1d2530;
-    --radius: 12px;
+    --dark-tile: #1f2328;
+    --radius: 16px;
+    --stripe: linear-gradient(90deg, var(--pink) 0 25%, var(--yellow) 25% 50%, var(--green) 50% 75%, var(--blue) 75% 100%);
   }
   * { box-sizing: border-box; }
   body {
@@ -27,116 +37,202 @@
     background: var(--bg);
     line-height: 1.45;
   }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  .stripe { height: 6px; background: var(--stripe); }
   header {
     background: var(--card);
     border-bottom: 1px solid var(--line);
-    padding: 28px 24px 20px;
+    padding: 26px 24px 0;
+    position: relative;
+    overflow: hidden;
   }
-  .wrap { max-width: 1200px; margin: 0 auto; }
-  h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
-  .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  /* soft brand-colour blobs in the header corner */
+  header::after {
+    content: ""; position: absolute; right: -80px; top: -110px; width: 360px; height: 360px;
+    background:
+      radial-gradient(circle at 30% 60%, rgba(205,62,109,.10) 0 38%, transparent 39%),
+      radial-gradient(circle at 62% 40%, rgba(19,171,222,.10) 0 34%, transparent 35%),
+      radial-gradient(circle at 55% 78%, rgba(147,194,63,.12) 0 26%, transparent 27%),
+      radial-gradient(circle at 80% 70%, rgba(240,183,72,.14) 0 20%, transparent 21%);
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+  .brand img { width: 64px; height: 64px; object-fit: contain; flex: none; }
+  .brand-text { min-width: 0; }
+  .eyebrow {
+    margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--pink);
+  }
+  h1 { margin: 2px 0 4px; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--muted); font-size: .95rem; }
 
   .toolbar {
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    margin-top: 20px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    margin-top: 22px; padding-bottom: 18px; position: relative; z-index: 1;
   }
+  .search-box { position: relative; flex: 1 1 280px; max-width: 420px; }
+  .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
   .search {
-    flex: 1 1 260px; max-width: 380px;
-    padding: 10px 14px; font: inherit; font-size: 0.95rem;
-    border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+    width: 100%; padding: 11px 16px 11px 40px; font: inherit; font-size: .95rem;
+    border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink);
   }
-  .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: #fff; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .search:focus { outline: none; border-color: var(--pink); background: #fff; box-shadow: 0 0 0 4px rgba(205,62,109,.12); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
-    border: 1px solid var(--line); background: #fff; color: var(--ink);
-    padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 0.85rem; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    padding: 7px 14px; border-radius: 999px; font: inherit; font-size: .86rem; font-weight: 500; cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
   }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip:hover { border-color: var(--c, var(--ink)); }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--stripe)); }
+  .chip[data-category="All"] .dot { background: conic-gradient(var(--pink) 0 25%, var(--yellow) 0 50%, var(--green) 0 75%, var(--blue) 0); }
+  .chip .count { font-size: .75rem; color: var(--muted); font-weight: 600; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip[aria-pressed="true"] .count { color: rgba(255,255,255,.75); }
 
-  main { padding: 24px; }
-  .group-title {
-    font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--muted); margin: 28px 0 12px;
-  }
-  .group-title:first-child { margin-top: 0; }
-  .grid {
-    display: grid; gap: 18px;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  }
+  /* category colours */
+  .cat-VOPA       { --c: var(--pink);   --c-dark: var(--pink-dark); }
+  .cat-Programme  { --c: var(--blue);   --c-dark: var(--blue-dark); }
+  .cat-Government { --c: var(--green);  --c-dark: var(--green-dark); }
+  .cat-Funder     { --c: var(--yellow); --c-dark: var(--yellow-dark); }
 
+  /* ---------- Sections & grid ---------- */
+  main { padding: 30px 24px 10px; }
+  .section { margin-bottom: 38px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+  .section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .section-head .bar { width: 6px; height: 24px; border-radius: 3px; background: var(--c, var(--ink)); }
+  .section-head .count {
+    font-size: .78rem; font-weight: 600; color: var(--c-dark, var(--muted));
+    background: color-mix(in srgb, var(--c, #999) 14%, white); padding: 2px 10px; border-radius: 999px;
+  }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+
+  /* ---------- Card ---------- */
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
   }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -12px rgba(47,51,55,.25); border-color: color-mix(in srgb, var(--c, #ccc) 45%, white); }
+  .card.focus { box-shadow: 0 0 0 3px var(--c, var(--pink)); }
+
   .preview {
-    height: 190px; display: flex; align-items: center; justify-content: center;
-    padding: 24px; background: #fff; border-bottom: 1px solid var(--line);
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    padding: 28px; background: #fff; position: relative;
+    border-bottom: 3px solid var(--c, var(--line));
     transition: background-color .15s;
   }
-  .preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .preview img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .25s ease; }
+  .card:hover .preview img { transform: scale(1.04); }
   .preview.dark { background: var(--dark-tile); }
   .preview.checker {
     background-color: #fff;
     background-image:
-      linear-gradient(45deg, #e6e9ed 25%, transparent 25%),
-      linear-gradient(-45deg, #e6e9ed 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #e6e9ed 75%),
-      linear-gradient(-45deg, transparent 75%, #e6e9ed 75%);
+      linear-gradient(45deg, #efece8 25%, transparent 25%),
+      linear-gradient(-45deg, #efece8 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #efece8 75%),
+      linear-gradient(-45deg, transparent 75%, #efece8 75%);
     background-size: 16px 16px;
     background-position: 0 0, 0 8px, 8px -8px, -8px 0;
   }
-  .no-preview { color: var(--muted); font-size: 0.85rem; }
+  .no-preview { color: var(--muted); font-size: .85rem; }
 
-  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .name { font-weight: 600; font-size: 1.02rem; margin: 0; }
-  .program { font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-
-  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .label { font-size: 0.75rem; color: var(--muted); margin-right: 2px; }
-  .seg {
-    border: 1px solid var(--line); background: #fff; padding: 4px 10px; border-radius: 6px;
-    font: inherit; font-size: 0.8rem; cursor: pointer; color: var(--ink);
+  /* background switch sits on the preview, top-right */
+  .bgswitch {
+    position: absolute; top: 10px; right: 10px; display: flex; gap: 4px;
+    background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 999px; padding: 4px;
+    opacity: .55; transition: opacity .15s;
   }
-  .seg[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-  .bgdot { width: 22px; height: 22px; padding: 0; border-radius: 50%; }
+  .card:hover .bgswitch, .card:focus-within .bgswitch { opacity: 1; }
+  @media (hover: none) { .bgswitch { opacity: 1; } }
+  .bgdot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #cfcac4; cursor: pointer; padding: 0; }
   .bgdot.light { background: #fff; }
   .bgdot.dark { background: var(--dark-tile); }
   .bgdot.checker { background: conic-gradient(#ccc 25%, #fff 0 50%, #ccc 0 75%, #fff 0); }
-  .bgdot[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bgdot[aria-pressed="true"] { outline: 2px solid var(--pink); outline-offset: 1px; }
 
-  .downloads { display: flex; flex-wrap: wrap; gap: 6px; }
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .name { font-weight: 700; font-size: 1rem; margin: 0; line-height: 1.3; }
+  .program {
+    font-size: .74rem; font-weight: 600; white-space: nowrap;
+    color: var(--c-dark, var(--muted)); background: color-mix(in srgb, var(--c, #999) 14%, white);
+    padding: 2px 9px; border-radius: 999px;
+  }
+
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .label { font-size: .74rem; color: var(--muted); margin-right: 2px; }
+  .seg {
+    border: 1px solid var(--line); background: #fff; padding: 4px 10px; border-radius: 999px;
+    font: inherit; font-size: .78rem; cursor: pointer; color: var(--ink);
+  }
+  .seg[aria-pressed="true"] { border-color: var(--pink); color: var(--pink-dark); background: #fbeef2; font-weight: 600; }
+
+  .downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   .dl {
-    display: inline-flex; align-items: center; gap: 6px;
-    text-decoration: none; color: #fff; background: var(--accent);
-    padding: 6px 11px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 7px; border: 0; cursor: pointer; font: inherit;
+    text-decoration: none; color: #fff; background: var(--pink);
+    padding: 8px 14px; border-radius: 999px; font-size: .84rem; font-weight: 600;
+    transition: background .15s;
   }
-  .dl:hover { background: #174a84; }
-  .dl small { font-weight: 400; opacity: .85; }
+  .dl:hover { background: var(--pink-dark); }
+  .dl svg { flex: none; }
+  .dl small { font-weight: 400; opacity: .85; font-size: .74rem; }
   .copy {
-    border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 10px;
-    font: inherit; font-size: 0.8rem; cursor: pointer; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px;
+    font: inherit; font-size: .82rem; cursor: pointer; color: var(--ink); font-weight: 500;
   }
-  .notes { font-size: 0.85rem; color: var(--muted); margin: 0; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .copy:hover { border-color: var(--blue); color: var(--blue-dark); }
+  .notes { font-size: .84rem; color: var(--muted); margin: 0; border-top: 1px dashed var(--line); padding-top: 10px; }
 
-  .empty { text-align: center; color: var(--muted); padding: 60px 20px; }
-  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 10px 24px 36px; }
-  footer a { color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 70px 20px; }
+  .empty b { display: block; font-size: 1.05rem; color: var(--ink); margin-bottom: 4px; }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 20px; background: var(--card); border-top: 1px solid var(--line); }
+  footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 18px 24px; color: var(--muted); font-size: .82rem; }
+  footer .org { font-weight: 600; color: var(--ink); }
+
   .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem;
-    opacity: 0; transition: opacity .2s; pointer-events: none;
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--ink); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: .86rem;
+    opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
   }
-  .toast.show { opacity: 1; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 600px) {
+    header::after { opacity: .5; right: -160px; }
+    .brand img { width: 48px; height: 48px; }
+    h1 { font-size: 1.45rem; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .preview { height: 140px; padding: 16px; }
+    .body { padding: 12px; }
+  }
+  @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<div class="stripe"></div>
 <header>
   <div class="wrap">
-    <h1>VOPA Logo Library</h1>
-    <p class="sub">Approved, high-quality logos. Use SVG for print and design work and PNG for documents and slides.</p>
+    <div class="brand">
+      <img src="logos/VOPA/VOPA%20Circle(small)/VOPA%20circle%20logo.png" alt="" onerror="this.remove()">
+      <div class="brand-text">
+        <p class="eyebrow">Vowels of the People Association</p>
+        <h1>Logo Library</h1>
+        <p class="sub">Approved, high-quality logos. Use SVG for print and design work and PNG for documents and slides.</p>
+      </div>
+    </div>
     <div class="toolbar">
-      <input id="q" class="search" type="search" placeholder="Search logos…" aria-label="Search logos">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" class="search" type="search" placeholder="Search logos…" aria-label="Search logos">
+      </div>
       <div id="groups" class="chips" role="group" aria-label="Filter by category"></div>
     </div>
   </div>
@@ -147,23 +243,31 @@
 </main>
 
 <footer>
-  <div id="updated"></div>
+  <div class="wrap inner">
+    <span class="org">Vowels of the People Association</span>
+    <span id="updated"></span>
+  </div>
 </footer>
+<div class="stripe"></div>
 <div id="toast" class="toast" role="status"></div>
 
 <script>
+const CATEGORIES = ["All", "VOPA", "Programme", "Government", "Funder"];
 const state = { data: [], category: "All", q: "" };
+
+const ICON_DL = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>`;
+const ICON_LINK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+function catClass(c) { return "cat-" + String(c || "").replace(/[^A-Za-z0-9_-]/g, ""); }
 function fmtBytes(b) {
   if (b == null) return "";
   if (b < 1024) return b + " B";
   if (b < 1048576) return Math.round(b / 1024) + " KB";
   return (b / 1048576).toFixed(1) + " MB";
 }
-function absUrl(path) { return new URL(path, location.href).href; }
 function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
@@ -171,9 +275,13 @@ function toast(msg) {
 }
 
 function renderGroups() {
-  const categories = ["All", "VOPA", "Programme", "Government", "Funder"];
-  document.getElementById("groups").innerHTML = categories.map(category =>
-    `<button class="chip" aria-pressed="${category === state.category}" data-category="${esc(category)}">${esc(category)}</button>`).join("");
+  const counts = {};
+  state.data.forEach(l => counts[l.category] = (counts[l.category] || 0) + 1);
+  document.getElementById("groups").innerHTML = CATEGORIES.map(c => {
+    const n = c === "All" ? state.data.length : (counts[c] || 0);
+    return `<button class="chip ${catClass(c)}" aria-pressed="${c === state.category}" data-category="${esc(c)}">
+      <span class="dot"></span>${esc(c)}<span class="count">${n}</span></button>`;
+  }).join("");
 }
 
 function matches(l) {
@@ -189,19 +297,21 @@ function cardHtml(l, i) {
         `<button class="seg" data-act="variant" data-i="${i}" data-j="${j}" aria-pressed="${j === 0}">${esc(v.label)}</button>`).join("")}</div>`
     : "";
   return `
-  <article class="card" data-i="${i}">
-    <div class="preview"></div>
+  <article class="card ${catClass(l.category)}" data-i="${i}">
+    <div class="preview">
+      <div class="preview-img"></div>
+      <div class="bgswitch" role="group" aria-label="Preview background">
+        <button class="bgdot checker" title="Transparent background" aria-label="Transparent background" data-act="bg" data-bg="checker"></button>
+        <button class="bgdot light" title="White background" aria-label="White background" data-act="bg" data-bg="light"></button>
+        <button class="bgdot dark" title="Black background" aria-label="Black background" data-act="bg" data-bg="dark"></button>
+      </div>
+    </div>
     <div class="body">
       <div class="title-row">
         <h3 class="name">${esc(l.name)}</h3>
         ${l.program ? `<span class="program">${esc(l.program)}</span>` : ""}
       </div>
       ${variantBtns}
-      <div class="row"><span class="label">Background</span>
-  <button class="seg bgdot checker" title="Transparent background" aria-label="Transparent background" data-act="bg" data-bg="checker"></button>
-  <button class="seg bgdot light" title="White background" aria-label="White background" data-act="bg" data-bg="light"></button>
-  <button class="seg bgdot dark" title="Black background" aria-label="Black background" data-act="bg" data-bg="dark"></button>
-</div>
       <div class="downloads"></div>
       ${l.notes ? `<p class="notes">${esc(l.notes)}</p>` : ""}
     </div>
@@ -212,40 +322,45 @@ function showVariant(card, l, j, bg) {
   const v = l.variants[j];
   card.dataset.j = j;
   const prev = card.querySelector(".preview");
-const useBg = bg || "checker";
-card.dataset.bg = useBg;
+  const useBg = bg || "checker";
+  card.dataset.bg = useBg;
   prev.className = "preview " + (useBg === "light" ? "" : useBg);
   card.querySelectorAll('[data-act="bg"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.bg === useBg));
-  prev.innerHTML = v.preview
-    ? `<img src="${esc(v.preview)}" alt="${esc(l.name)} – ${esc(v.label)}" loading="lazy">`
-    : `<span class="no-preview">No preview (download to view)</span>`;
+  prev.querySelector(".preview-img").outerHTML = v.preview
+    ? `<img class="preview-img" src="${esc(v.preview)}" alt="${esc(l.name)} – ${esc(v.label)}" loading="lazy">`
+    : `<span class="preview-img no-preview">No preview (download to view)</span>`;
   const files = v.files.map(f => {
-  const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
-
-  if (f.format === "PNG") {
-    return `<button class="dl" data-act="download" data-path="${esc(f.path)}">PNG <small>${esc(dims)}</small></button>`;
-  }
-
-  return `<a class="dl" href="${esc(f.path)}" download>${esc(f.format)} <small>${esc(dims)}</small></a>`;
-}).join("");
-  const copyTarget = (v.files.find(f => f.format === "PNG") || v.files[0]).path;
+    const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
+    if (f.format === "PNG") {
+      return `<button class="dl" data-act="download" data-path="${esc(f.path)}" title="Download PNG with the background shown above">${ICON_DL}PNG <small>${esc(dims)}</small></button>`;
+    }
+    return `<a class="dl" href="${esc(f.path)}" download>${ICON_DL}${esc(f.format)} <small>${esc(dims)}</small></a>`;
+  }).join("");
   card.querySelector(".downloads").innerHTML = files +
-    `<button class="copy" data-act="copy" data-path="${esc(copyTarget)}" title="Copy a direct link to this file">Copy link</button>`;
+    `<button class="copy" data-act="copy" title="Copy a link to this logo">${ICON_LINK}Copy link</button>`;
 }
 
 function render() {
   const list = document.getElementById("list");
   const logoName = new URLSearchParams(location.search).get("logo");
-const shown = state.data.map((l, i) => [l, i]).filter(([l]) => matches(l) && (!logoName || l.name === logoName));
+  const shown = state.data.map((l, i) => [l, i]).filter(([l]) => matches(l) && (!logoName || l.name === logoName));
   if (!shown.length) {
-    list.innerHTML = `<div class="empty">No logos match your search.</div>`;
+    list.innerHTML = `<div class="empty"><b>No logos found</b>Try a different search or category.</div>`;
     return;
   }
   const byCategory = {};
-shown.forEach(([l, i]) => (byCategory[l.category] ||= []).push([l, i]));
-list.innerHTML = Object.entries(byCategory).map(([category, items]) =>
-  `<h2 class="group-title">${esc(category)}</h2><div class="grid">${items.map(([l, i]) => cardHtml(l, i)).join("")}</div>`
-).join("");
+  shown.forEach(([l, i]) => (byCategory[l.category] ||= []).push([l, i]));
+  const order = Object.keys(byCategory).sort((a, b) => {
+    const ia = CATEGORIES.indexOf(a), ib = CATEGORIES.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  list.innerHTML = order.map(category => {
+    const items = byCategory[category];
+    return `<section class="section ${catClass(category)}">
+      <div class="section-head"><span class="bar"></span><h2>${esc(category)}</h2><span class="count">${items.length}</span></div>
+      <div class="grid">${items.map(([l, i]) => cardHtml(l, i)).join("")}</div>
+    </section>`;
+  }).join("");
   list.querySelectorAll(".card").forEach(card => showVariant(card, state.data[card.dataset.i], 0));
 }
 
@@ -256,121 +371,97 @@ document.addEventListener("click", e => {
   if (!btn) return;
   const card = btn.closest(".card");
   const l = state.data[card.dataset.i];
+
   if (btn.dataset.act === "download") {
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  img.onload = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-
-    const ctx = canvas.getContext("2d");
-    const bg = card.dataset.bg || "checker";
-
-    if (bg === "light") {
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-    } else if (bg === "dark") {
-      ctx.fillStyle = "#000000";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
-
-    ctx.drawImage(img, 0, 0);
-
-    const link = document.createElement("a");
-    link.download = l.name + ".png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  };
-
-  img.src = btn.dataset.path;
-  return;
-}
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      const bg = card.dataset.bg || "checker";
+      if (bg === "light") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      else if (bg === "dark") { ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      ctx.drawImage(img, 0, 0);
+      const link = document.createElement("a");
+      link.download = l.name + ".png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    };
+    img.src = btn.dataset.path;
+    return;
+  }
   if (btn.dataset.act === "variant") {
     card.querySelectorAll('[data-act="variant"]').forEach(b => b.setAttribute("aria-pressed", b === btn));
-    showVariant(card, l, +btn.dataset.j);
+    showVariant(card, l, +btn.dataset.j, card.dataset.bg);
   } else if (btn.dataset.act === "bg") {
     showVariant(card, l, +card.dataset.j, btn.dataset.bg);
   } else if (btn.dataset.act === "copy") {
     const url = new URL(location.href);
-url.searchParams.set("logo", l.name);
-url.searchParams.set("view", "image");
-url.searchParams.set("variant", card.dataset.j || "0");
-url.searchParams.set("bg", card.dataset.bg || "checker");
+    url.search = "";
+    url.searchParams.set("logo", l.name);
+    url.searchParams.set("view", "image");
+    url.searchParams.set("variant", card.dataset.j || "0");
+    url.searchParams.set("bg", card.dataset.bg || "checker");
     (navigator.clipboard ? navigator.clipboard.writeText(url.href) : Promise.reject())
       .then(() => toast("Link copied"))
-      .catch(() => window.prompt("Copy this link:", url));
+      .catch(() => window.prompt("Copy this link:", url.href));
   }
 });
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+
+function showImageOnly(logo, variant, bg) {
+  document.body.className = "image-only";
+  document.body.innerHTML = "";
+  const image = document.createElement("img");
+  image.src = logo.variants[variant].preview || logo.variants[variant].files[0].path;
+  image.alt = logo.name;
+  document.body.style.cssText = `
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: ${bg === "light" ? "#fff" : bg === "dark" ? "#000" : "white"};`;
+  if (bg === "checker") {
+    document.body.style.backgroundImage =
+      "linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%)";
+    document.body.style.backgroundSize = "20px 20px";
+    document.body.style.backgroundPosition = "0 0,0 10px,10px -10px,-10px 0";
+  }
+  image.style.cssText = "max-width: 100%; max-height: 100vh; object-fit: contain;";
+  document.body.appendChild(image);
+}
 
 fetch("logos.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     state.data = d.logos || [];
-    const imageParams = new URLSearchParams(location.search);
-
-if (imageParams.get("view") === "image") {
-  const logoName = imageParams.get("logo");
-  const logo = state.data.find(l => l.name === logoName);
-  const variant = Number(imageParams.get("variant") || 0);
-  const bg = imageParams.get("bg") || "checker";
-
-  if (logo && logo.variants[variant] && ["checker", "light", "dark"].includes(bg)) {
-    document.body.className = "image-only";
-    document.body.innerHTML = "";
-
-    const image = document.createElement("img");
-    image.src = logo.variants[variant].preview || logo.variants[variant].files[0].path;
-    image.alt = logo.name;
-
-    document.body.style.cssText = `
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: ${bg === "light" ? "#fff" : bg === "dark" ? "#000" : "white"};
-    `;
-
-    if (bg === "checker") {
-      document.body.style.backgroundImage =
-        "linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%)";
-      document.body.style.backgroundSize = "20px 20px";
-      document.body.style.backgroundPosition = "0 0,0 10px,10px -10px,-10px 0";
-    }
-
-    image.style.cssText = "max-width: 100%; max-height: 100vh; object-fit: contain;";
-    document.body.appendChild(image);
-    return;
-  }
-}
-    renderGroups();
-render();
-
-const params = new URLSearchParams(location.search);
-const logoName = params.get("logo");
-
-if (logoName) {
-  const logoIndex = state.data.findIndex(l => l.name === logoName);
-
-  if (logoIndex !== -1) {
-    const logo = state.data[logoIndex];
-    const card = document.querySelector(`.card[data-i="${logoIndex}"]`);
-
+    const params = new URLSearchParams(location.search);
+    const logoName = params.get("logo");
     const variant = Number(params.get("variant") || 0);
     const bg = params.get("bg") || "checker";
+    const validBg = ["checker", "light", "dark"].includes(bg);
 
-    if (card && logo.variants[variant] && ["checker", "light", "dark"].includes(bg)) {
-      card.querySelectorAll('[data-act="variant"]').forEach((b, i) =>
-        b.setAttribute("aria-pressed", i === variant)
-      );
-
-      showVariant(card, logo, variant, bg);
-      card.scrollIntoView({ behavior: "smooth" });
+    if (params.get("view") === "image") {
+      const logo = state.data.find(l => l.name === logoName);
+      if (logo && logo.variants[variant] && validBg) { showImageOnly(logo, variant, bg); return; }
     }
-  }
-}
+
+    renderGroups();
+    render();
+
+    if (logoName) {
+      const logoIndex = state.data.findIndex(l => l.name === logoName);
+      if (logoIndex !== -1) {
+        const logo = state.data[logoIndex];
+        const card = document.querySelector(`.card[data-i="${logoIndex}"]`);
+        if (card && logo.variants[variant] && validBg) {
+          card.querySelectorAll('[data-act="variant"]').forEach((b, i) => b.setAttribute("aria-pressed", i === variant));
+          showVariant(card, logo, variant, bg);
+          card.classList.add("focus");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
     if (d.generated_at) {
       const dt = new Date(d.generated_at);
       document.getElementById("updated").textContent =
@@ -379,7 +470,7 @@ if (logoName) {
   })
   .catch(() => {
     document.getElementById("list").innerHTML =
-      `<div class="empty">Couldn't load the logo list (logos.json). If you just added logos, wait a minute and refresh.</div>`;
+      `<div class="empty"><b>Couldn't load the logo list</b>If you just added logos, wait a minute and refresh.</div>`;
   });
 </script>
 </body>
