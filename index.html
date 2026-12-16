@@ -7,7 +7,7 @@
 <link rel="icon" href="logos/VOPA/VOPA%20Circle(small)/VOPA%20circle%20logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #0f2347;
@@ -22,7 +22,7 @@
     --line: #dde2e9;
     --field: #c9d1dc;
     --bg: #f2f4f7;
-    --serif: "Noto Serif", Georgia, serif;
+    --serif: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   body {
@@ -30,7 +30,7 @@
     font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
     color: var(--ink); background: var(--bg); line-height: 1.45;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }
   .stripe { display: flex; height: 5px; }
   .stripe span { flex: 1; }
   .stripe span:nth-child(1) { background: var(--pink); }
@@ -52,55 +52,69 @@
   h1 { margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
 
   /* Toolbar */
-  .toolbar { background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 rgba(15,35,71,.04); }
-  .toolbar .wrap { padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-  .search-box { position: relative; flex: 1 1 280px; max-width: 400px; }
-  .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-  .search {
-    width: 100%; height: 44px; padding: 0 14px 0 40px; font: inherit; font-size: 15px; color: var(--ink);
-    border: 1px solid var(--field); border-radius: 6px; background: #f8f9fb;
+  .toolbar { background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px -4px rgba(15,35,71,.18); }
+  .toolbar .wrap { padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; }
+  .searchcol { display: flex; flex-direction: column; gap: 6px; flex: 1 1 360px; max-width: 520px; }
+  .search-box {
+    position: relative; display: flex; align-items: center; gap: 10px; height: 48px;
+    padding: 0 6px 0 14px; border: 1px solid var(--field); border-radius: 8px; background: #f8f9fb;
+    transition: border-color .15s, box-shadow .15s, background .15s;
   }
+  .search-box:focus-within { border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(15,35,71,.12); }
+  .search-box svg { flex: none; color: var(--muted); }
+  .search { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--ink); }
+  .search:focus { outline: none; }
   .search::placeholder { color: #6b7584; }
-  .search:focus { outline: none; border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(15,35,71,.12); }
+  .search::-webkit-search-cancel-button { display: none; }
+  .clear {
+    flex: none; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent;
+    color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center;
+  }
+  .clear.show { display: flex; }
+  .clear:hover { background: #e3e8ef; color: var(--ink); }
+  .result { font-size: 12px; color: var(--muted); padding-left: 2px; min-height: 17px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
-    display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px;
-    border: 1px solid var(--field); border-radius: 6px; background: #fff; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+    border: 1px solid var(--field); border-radius: 8px; background: #fff; color: var(--ink);
     font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
   }
   .chip:hover { border-color: var(--navy); }
   .chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c); }
   .chip[data-category="All"] .dot { background: conic-gradient(var(--pink) 0 25%, var(--yellow) 0 50%, var(--green) 0 75%, var(--blue) 0); }
-  .chip .count { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .chip .count { font-size: 12px; font-weight: 700; min-width: 22px; text-align: center; padding: 1px 6px; border-radius: 999px; background: #eef1f5; color: var(--muted); }
   .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .chip[aria-pressed="true"] .count { color: var(--soft); }
+  .chip[aria-pressed="true"] .count { background: rgba(255,255,255,.16); color: #fff; }
 
-  .cat-VOPA       { --c: var(--pink); }
-  .cat-Programme  { --c: var(--blue); }
-  .cat-Government { --c: var(--green); }
-  .cat-Funder     { --c: var(--yellow); }
+  .cat-VOPA       { --c: var(--pink);   --tint: #fbe9ef; --tint-ink: #a82d56; }
+  .cat-Programme  { --c: var(--blue);   --tint: #e3f4fb; --tint-ink: #0b6f93; }
+  .cat-Government { --c: var(--green);  --tint: #eef6e3; --tint-ink: #4d7a12; }
+  .cat-Funder     { --c: var(--yellow); --tint: #fdf3e0; --tint-ink: #8a5e08; }
 
   /* Sections */
   main { flex: 1; width: 100%; }
-  main .wrap { padding-top: 36px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 40px; }
-  .section { display: flex; flex-direction: column; gap: 18px; }
-  .section-head { display: flex; flex-direction: column; gap: 10px; }
-  .section-head .t { display: flex; align-items: baseline; gap: 10px; }
-  .section-head h2 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--navy); }
-  .section-head .count { font-size: 13px; font-weight: 600; color: var(--muted); }
-  .rule { height: 2px; background: var(--line); position: relative; }
-  .rule::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 56px; background: var(--c, var(--navy)); }
-  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  main .wrap { padding-top: 36px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 44px; }
+  .section { display: flex; flex-direction: column; gap: 20px; }
+  .section-head { display: flex; align-items: center; gap: 14px; }
+  .section-head .bar { width: 5px; height: 26px; border-radius: 3px; flex: none; background: var(--c, var(--navy)); }
+  .section-head h2 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .section-head .badge-n { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; background: var(--tint, #eef1f5); color: var(--tint-ink, var(--muted)); }
+  .section-head .line { flex: 1; height: 1px; background: var(--line); }
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); }
 
   /* Cards */
   .card {
-    background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
-    display: flex; flex-direction: column; transition: box-shadow .18s ease, border-color .18s ease;
+    background: #fff; border: 1px solid #e1e6ec; border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 1px 2px rgba(15,35,71,.06), 0 2px 8px -2px rgba(15,35,71,.08);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
   }
-  .card:hover { box-shadow: 0 10px 26px -14px rgba(15,35,71,.35); border-color: #c3ccd8; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -12px rgba(15,35,71,.28); border-color: #c3ccd8; }
+  .preview img { transition: transform .3s ease; }
+  .card:hover .preview img { transform: scale(1.03); }
   .card.focus { box-shadow: 0 0 0 3px var(--navy); }
   .preview {
-    height: 184px; padding: 28px; position: relative; background: #fff;
+    height: 176px; padding: 26px; position: relative; background: #fff; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
     border-bottom: 3px solid var(--c, var(--line));
   }
@@ -120,6 +134,7 @@
   .bgswitch {
     position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; padding: 4px;
     border-radius: 999px; background: rgba(255,255,255,.95); border: 1px solid var(--line);
+    box-shadow: 0 1px 3px rgba(15,35,71,.08);
   }
   .bgdot { width: 22px; height: 22px; border-radius: 50%; padding: 0; cursor: pointer; border: 1px solid var(--field); }
   .bgdot.checker { background: conic-gradient(var(--field) 25%, #fff 0 50%, var(--field) 0 75%, #fff 0); }
@@ -138,26 +153,35 @@
 
   .downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   .dl {
-    flex: 1; height: 40px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--navy); color: #fff;
+    flex: 1; height: 42px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--navy); color: #fff;
     font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; min-width: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; min-width: 0;
+    transition: background .15s ease;
   }
   .dl:hover { background: var(--navy-hover); }
-  .dl small { font-weight: 400; font-size: 12px; color: var(--soft); }
+  .dl .fmt { font-weight: 500; font-size: 11px; color: #dbe3ef; background: rgba(255,255,255,.14); padding: 2px 6px; border-radius: 4px; }
   .copy {
-    flex: none; height: 40px; padding: 0 10px; border: 1px solid var(--field); border-radius: 6px; background: #fff;
-    color: var(--navy); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    flex: none; width: 42px; height: 42px; padding: 0; border: 1px solid var(--field); border-radius: 8px; background: #fff;
+    color: var(--navy); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: border-color .15s ease, background .15s ease;
   }
-  .copy:hover { border-color: var(--navy); }
+  .copy:hover { border-color: var(--navy); background: #f5f7fa; }
+  .meta { font-size: 12px; color: #6b7584; margin-top: -4px; }
   .notes { font-size: 13px; color: var(--muted); margin: 0; border-top: 1px dashed var(--line); padding-top: 10px; }
   .empty { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 56px 20px; text-align: center; color: var(--muted); font-size: 15px; }
   .empty b { display: block; color: var(--ink); margin-bottom: 4px; }
 
   footer.bottom { background: var(--navy); color: var(--soft); }
-  footer.bottom .wrap { padding-top: 22px; padding-bottom: 22px; font-size: 13px; }
-  footer.bottom .org { font-weight: 600; color: #fff; }
-
+  footer.bottom .stripe { height: 3px; opacity: .85; }
+  footer.bottom .wrap { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .f-brand { display: flex; align-items: center; gap: 14px; }
+  .f-badge { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .f-badge img { width: 32px; height: 32px; object-fit: contain; }
+  .f-text { display: flex; flex-direction: column; gap: 3px; }
+  .f-name { font-size: 16px; font-weight: 700; color: #fff; }
+  .f-tag { font-size: 12px; letter-spacing: .06em; color: var(--yellow); }
+  .f-curated { font-size: 13px; font-weight: 600; color: #fff; }
+  .dl:focus-visible, .copy:focus-visible, .chip:focus-visible, .clear:focus-visible, .bgdot:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
   .toast {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
     background: var(--navy); color: #fff; padding: 9px 18px; border-radius: 6px; font-size: 14px;
@@ -171,7 +195,7 @@
     .badge { width: 52px; height: 52px; }
     .badge img { width: 38px; height: 38px; }
     h1 { font-size: 26px; }
-    .search-box { max-width: none; }
+    .searchcol { max-width: none; }
     .grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -190,9 +214,13 @@
 
 <div class="toolbar">
   <div class="wrap">
-    <div class="search-box">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" class="search" type="search" placeholder="Search logos…" aria-label="Search logos">
+    <div class="searchcol">
+      <label class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" class="search" type="search" placeholder="Search by logo name or category…" aria-label="Search logos" autocomplete="off">
+        <button id="clear" class="clear" type="button" aria-label="Clear search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </label>
+      <div id="result" class="result" aria-live="polite"></div>
     </div>
     <div id="groups" class="chips" role="group" aria-label="Filter by category"></div>
   </div>
@@ -203,9 +231,18 @@
 </main>
 
 <footer class="bottom">
-  <div class="wrap"><span class="org">Curated by RME Department at VOPA</span></div>
+  <div class="stripe"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="f-brand">
+      <div class="f-badge"><img src="logos/VOPA/VOPA%20Circle(small)/VOPA%20circle%20logo.png" alt=""></div>
+      <div class="f-text">
+        <span class="f-name">Vowels of the People Association</span>
+        <span class="f-tag">Agitate · Educate · Ignite · Organize · Uplift</span>
+      </div>
+    </div>
+    <span class="f-curated">Curated by RME Department at VOPA</span>
+  </div>
 </footer>
-<div class="stripe"><span></span><span></span><span></span><span></span></div>
 <div id="toast" class="toast" role="status"></div>
 
 <script>
@@ -214,8 +251,8 @@ const CATEGORY_LABEL = { Funder: "Funder / Partner" };
 function catLabel(c) { return CATEGORY_LABEL[c] || c; }
 const state = { data: [], category: "All", q: "" };
 
-const ICON_DL = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>`;
-const ICON_LINK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
+const ICON_DL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>`;
+const ICON_LINK = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -272,6 +309,7 @@ function cardHtml(l, i) {
       </div>
       ${variantBtns}
       <div class="downloads"></div>
+      <span class="meta"></span>
       ${l.notes ? `<p class="notes">${esc(l.notes)}</p>` : ""}
     </div>
   </article>`;
@@ -291,20 +329,25 @@ function showVariant(card, l, j, bg) {
   const files = v.files.map(f => {
     const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
     if (f.format === "PNG") {
-      return `<button class="dl" data-act="download" data-path="${esc(f.path)}" title="Download PNG with the background shown above">${ICON_DL}PNG <small>${esc(dims)}</small></button>`;
+      return `<button class="dl" data-act="download" data-path="${esc(f.path)}" title="Download PNG with the background shown above">${ICON_DL}Download <span class="fmt">PNG</span></button>`;
     }
-    return `<a class="dl" href="${esc(f.path)}" download>${ICON_DL}${esc(f.format)} <small>${esc(dims)}</small></a>`;
+    return `<a class="dl" href="${esc(f.path)}" download title="Download ${esc(f.format)} (${esc(dims)})">${ICON_DL}Download <span class="fmt">${esc(f.format)}</span></a>`;
   }).join("");
   card.querySelector(".downloads").innerHTML = files +
-    `<button class="copy" data-act="copy" title="Copy a link to this logo">${ICON_LINK}Copy link</button>`;
+    `<button class="copy" data-act="copy" title="Copy link" aria-label="Copy link to ${esc(l.name)}">${ICON_LINK}</button>`;
+  const sized = v.files.find(f => f.width);
+  card.querySelector(".meta").textContent = sized ? `${sized.width} × ${sized.height} px` : "";
 }
 
 function render() {
   const list = document.getElementById("list");
   const logoName = new URLSearchParams(location.search).get("logo");
   const shown = state.data.map((l, i) => [l, i]).filter(([l]) => matches(l) && (!logoName || l.name === logoName));
+  updateResult(shown.length);
   if (!shown.length) {
-    list.innerHTML = `<div class="empty"><b>No logos found</b>Try a different search or category.</div>`;
+    list.innerHTML = state.q
+      ? `<div class="empty"><b>No logos match “${esc(state.q)}”</b>Try another name, or clear the search.</div>`
+      : `<div class="empty"><b>No logos found</b>Try a different category.</div>`;
     return;
   }
   const byCategory = {};
@@ -316,7 +359,7 @@ function render() {
   list.innerHTML = order.map(category => {
     const items = byCategory[category];
     return `<section class="section ${catClass(category)}">
-      <div class="section-head"><div class="t"><h2>${esc(catLabel(category))}</h2><span class="count">${items.length}</span></div><div class="rule"></div></div>
+      <div class="section-head"><span class="bar"></span><h2>${esc(catLabel(category))}</h2><span class="badge-n">${items.length} ${items.length === 1 ? "logo" : "logos"}</span><span class="line"></span></div>
       <div class="grid">${items.map(([l, i]) => cardHtml(l, i)).join("")}</div>
     </section>`;
   }).join("");
@@ -368,7 +411,21 @@ document.addEventListener("click", e => {
       .catch(() => window.prompt("Copy this link:", url.href));
   }
 });
+function updateResult(n) {
+  const where = state.category === "All" ? "" : " in " + catLabel(state.category);
+  document.getElementById("result").textContent = state.q
+    ? `${n} result${n === 1 ? "" : "s"} for “${state.q}”${where}`
+    : `Showing ${n} logo${n === 1 ? "" : "s"}${where}`;
+  document.getElementById("clear").classList.toggle("show", !!document.getElementById("q").value);
+}
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+document.getElementById("clear").addEventListener("click", () => {
+  const q = document.getElementById("q");
+  q.value = ""; state.q = ""; render(); q.focus();
+});
+document.getElementById("q").addEventListener("keydown", e => {
+  if (e.key === "Escape" && e.target.value) { e.target.value = ""; state.q = ""; render(); }
+});
 
 function showImageOnly(logo, variant, bg) {
   document.body.className = "image-only";
