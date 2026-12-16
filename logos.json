@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:27:59+00:00",
+  "generated_at": "2026-12-16T17:33:02+00:00",
   "count": 30,
   "logos": [
     {
@@ -159,60 +159,6 @@
               "bytes": 69812,
               "width": 406,
               "height": 458
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/SCERTM",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "SCERTM",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 7,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/SCERTM/SCERTM.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/SCERTM/SCERTM.png",
-              "bytes": 456135,
-              "width": 775,
-              "height": 741
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/TDD",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Tribal Development Department (TDD)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 8,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/TDD/TDD.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/TDD/TDD.png",
-              "bytes": 135895,
-              "width": 400,
-              "height": 400
             }
           ]
         }
@@ -408,195 +354,6 @@
       ]
     },
     {
-      "id": "VOPA/maharashtra-government",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Maharashtra Government",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 16,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/maharashtra-government/maharashtra-government.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/maharashtra-government/maharashtra-government.png",
-              "bytes": 8417226,
-              "width": 2872,
-              "height": 2816
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/beed-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Beed Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 17,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/beed-zp/beed-zp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/beed-zp/beed-zp.png",
-              "bytes": 859328,
-              "width": 907,
-              "height": 871
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/ratnagiri-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Ratnagiri Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 18,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/ratnagiri-zp/ratnagiri-zp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/ratnagiri-zp/ratnagiri-zp.png",
-              "bytes": 1062947,
-              "width": 961,
-              "height": 927
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/thane-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Thane Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 19,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/thane-zp/thane-zp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/thane-zp/thane-zp.png",
-              "bytes": 924379,
-              "width": 863,
-              "height": 863
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/balbharati",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Balbharati",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 20,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/balbharati/balbharati.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/balbharati/balbharati.png",
-              "bytes": 1332393,
-              "width": 1086,
-              "height": 1094
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/wardha-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Wardha Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 20,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/wardha-zp/wardha-zp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/wardha-zp/wardha-zp.png",
-              "bytes": 1118576,
-              "width": 941,
-              "height": 924
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/chandrapur-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Chandrapur Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 21,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
-              "bytes": 5559639,
-              "width": 2737,
-              "height": 2737
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "VOPA/csf",
       "group": "VOPA",
       "category": "Funder",
@@ -618,87 +375,6 @@
               "bytes": 476686,
               "width": 1237,
               "height": 1239
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/jalgaon-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Jalgaon Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 23,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
-              "bytes": 3887407,
-              "width": 2191,
-              "height": 1634
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/kolhapur-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Kolhapur Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 24,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/kolhapur-zp/kolhapur-zp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/kolhapur-zp/kolhapur-zp.png",
-              "bytes": 3160925,
-              "width": 1859,
-              "height": 1859
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/mpsp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "MPSP",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 25,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/mpsp/mpsp.png",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/mpsp/mpsp.png",
-              "bytes": 1406285,
-              "width": 1743,
-              "height": 1743
             }
           ]
         }
@@ -732,6 +408,303 @@
       ]
     },
     {
+      "id": "VOPA/shikshanext",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Shiksha Next",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 50,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/shikshanext/shikshanext.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/shikshanext/shikshanext.png",
+              "bytes": 786995,
+              "width": 2306,
+              "height": 482
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/maharashtra-government",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Maharashtra Government",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 100,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/maharashtra-government/maharashtra-government.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/maharashtra-government/maharashtra-government.png",
+              "bytes": 8417226,
+              "width": 2872,
+              "height": 2816
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/SCERTM",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "SCERT Maharashtra",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 101,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/SCERTM/SCERTM.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/SCERTM/SCERTM.png",
+              "bytes": 456135,
+              "width": 775,
+              "height": 741
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/TDD",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Tribal Development Department (TDD)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 102,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/TDD/TDD.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/TDD/TDD.png",
+              "bytes": 135895,
+              "width": 400,
+              "height": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/balbharati",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Balbharati",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 103,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/balbharati/balbharati.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/balbharati/balbharati.png",
+              "bytes": 1332393,
+              "width": 1086,
+              "height": 1094
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/mpsp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "MPSP",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 104,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/mpsp/mpsp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/mpsp/mpsp.png",
+              "bytes": 1406285,
+              "width": 1743,
+              "height": 1743
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/beed-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Beed Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 110,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/beed-zp/beed-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/beed-zp/beed-zp.png",
+              "bytes": 859328,
+              "width": 907,
+              "height": 871
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/chandrapur-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Chandrapur Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 111,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
+              "bytes": 5559639,
+              "width": 2737,
+              "height": 2737
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/jalgaon-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Jalgaon Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 112,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
+              "bytes": 3887407,
+              "width": 2191,
+              "height": 1634
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/kolhapur-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Kolhapur Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 113,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/kolhapur-zp/kolhapur-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/kolhapur-zp/kolhapur-zp.png",
+              "bytes": 3160925,
+              "width": 1859,
+              "height": 1859
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/ratnagiri-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Ratnagiri Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 114,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/ratnagiri-zp/ratnagiri-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/ratnagiri-zp/ratnagiri-zp.png",
+              "bytes": 1062947,
+              "width": 961,
+              "height": 927
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "VOPA/sangli-zp",
       "group": "VOPA",
       "category": "Government",
@@ -739,7 +712,7 @@
       "program": "",
       "notes": "",
       "tags": [],
-      "order": 27,
+      "order": 115,
       "variants": [
         {
           "variant": "main",
@@ -766,7 +739,7 @@
       "program": "",
       "notes": "",
       "tags": [],
-      "order": 28,
+      "order": 116,
       "variants": [
         {
           "variant": "main",
@@ -786,27 +759,54 @@
       ]
     },
     {
-      "id": "VOPA/shikshanext",
+      "id": "VOPA/thane-zp",
       "group": "VOPA",
-      "category": "Programme",
-      "name": "ShikshaNext",
+      "category": "Government",
+      "name": "Thane Zilla Parishad (ZP)",
       "program": "",
       "notes": "",
       "tags": [],
-      "order": 29,
+      "order": 117,
       "variants": [
         {
           "variant": "main",
           "label": "Main",
           "dark_background": false,
-          "preview": "logos/VOPA/shikshanext/shikshanext.png",
+          "preview": "logos/VOPA/thane-zp/thane-zp.png",
           "files": [
             {
               "format": "PNG",
-              "path": "logos/VOPA/shikshanext/shikshanext.png",
-              "bytes": 786995,
-              "width": 2306,
-              "height": 482
+              "path": "logos/VOPA/thane-zp/thane-zp.png",
+              "bytes": 924379,
+              "width": 863,
+              "height": 863
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/wardha-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Wardha Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 118,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/wardha-zp/wardha-zp.png",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/wardha-zp/wardha-zp.png",
+              "bytes": 1118576,
+              "width": 941,
+              "height": 924
             }
           ]
         }
