@@ -244,7 +244,7 @@ function renderGroups() {
 function matches(l) {
   if (state.category !== "All" && l.category !== state.category) return false;
   if (!state.q) return true;
-  const hay = [l.name, l.group, l.category, l.program, l.notes, ...(l.tags || []), ...l.variants.map(v => v.label)].join(" ").toLowerCase();
+  const hay = [l.name, l.category, l.program, l.notes, ...(l.tags || []), ...l.variants.map(v => v.label)].join(" ").toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
