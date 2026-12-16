@@ -323,8 +323,10 @@ function showVariant(card, l, j, bg) {
   card.dataset.bg = useBg;
   prev.className = "preview " + (useBg === "light" ? "" : useBg);
   card.querySelectorAll('[data-act="bg"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.bg === useBg));
-  prev.querySelector(".preview-img").outerHTML = v.preview
-    ? `<img class="preview-img" src="${esc(v.preview)}" alt="${esc(l.name)} – ${esc(v.label)}" loading="lazy">`
+  // Cards show the small preview (fast); downloads and links use the original files.
+  const shown = v.thumb || v.preview;
+  prev.querySelector(".preview-img").outerHTML = shown
+    ? `<img class="preview-img" src="${esc(shown)}" alt="${esc(l.name)} – ${esc(v.label)}" loading="lazy" decoding="async">`
     : `<span class="preview-img no-preview">No preview (download to view)</span>`;
   const files = v.files.map(f => {
     const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
