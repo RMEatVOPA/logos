@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:40:16+00:00",
+  "generated_at": "2026-12-18T06:44:42+00:00",
   "count": 30,
   "logos": [
     {
@@ -128,16 +128,9 @@
           "variant": "main",
           "label": "Main",
           "dark_background": false,
-          "preview": "logos/VOPA/SYM/SYM logo.png",
-          "thumb": "previews/8f4a22e24d5ceddb.webp",
+          "preview": "logos/VOPA/SYM/sym.png",
+          "thumb": "previews/54722bb04421f460.webp",
           "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/SYM/SYM logo.png",
-              "bytes": 1236487,
-              "width": 1766,
-              "height": 1766
-            },
             {
               "format": "PNG",
               "path": "logos/VOPA/SYM/sym.png",
