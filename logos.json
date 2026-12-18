@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:44:42+00:00",
+  "generated_at": "2026-12-18T06:47:37+00:00",
   "count": 30,
   "logos": [
     {
@@ -16,15 +16,15 @@
           "variant": "main",
           "label": "Main",
           "dark_background": false,
-          "preview": "logos/VOPA/VOPA/vopa-full.png",
-          "thumb": "previews/b8a3b1a7e2d7abd4.webp",
+          "preview": "logos/VOPA/VOPA/vopa-full-small.png",
+          "thumb": "previews/5c57cb5e8ee1432b.webp",
           "files": [
             {
               "format": "PNG",
-              "path": "logos/VOPA/VOPA/vopa-full.png",
-              "bytes": 1065516,
-              "width": 2291,
-              "height": 1197
+              "path": "logos/VOPA/VOPA/vopa-full-small.png",
+              "bytes": 131325,
+              "width": 620,
+              "height": 324
             }
           ]
         }
