@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T07:05:16+00:00",
-  "count": 29,
+  "generated_at": "2026-12-18T07:05:57+00:00",
+  "count": 30,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -277,6 +277,34 @@
               "bytes": 29286,
               "width": 323,
               "height": 141
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/morde",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "Morde",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 13,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/morde/morde-foods.png",
+          "thumb": "previews/7f957e1337941bd0.webp",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/morde/morde-foods.png",
+              "bytes": 61219,
+              "width": 542,
+              "height": 199
             }
           ]
         }
