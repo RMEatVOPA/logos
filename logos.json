@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:07:16+00:00",
+  "generated_at": "2026-12-18T05:41:07+00:00",
   "count": 30,
   "logos": [
     {
@@ -465,14 +465,14 @@
           "label": "Main",
           "dark_background": false,
           "preview": "logos/VOPA/maharashtra-government/maharashtra-government.png",
-          "thumb": "previews/b30a5eec727cbce4.webp",
+          "thumb": "previews/b2cf3e3e7b0c53c3.webp",
           "files": [
             {
               "format": "PNG",
               "path": "logos/VOPA/maharashtra-government/maharashtra-government.png",
-              "bytes": 8417226,
-              "width": 2872,
-              "height": 2816
+              "bytes": 270437,
+              "width": 388,
+              "height": 381
             }
           ]
         }
