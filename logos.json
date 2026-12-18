@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:55:52+00:00",
+  "generated_at": "2026-12-18T06:56:26+00:00",
   "count": 30,
   "logos": [
     {
@@ -745,14 +745,14 @@
           "label": "Main",
           "dark_background": false,
           "preview": "logos/VOPA/sangli-zp/sangli-zp.png",
-          "thumb": "previews/8d7408708c9bc463.webp",
+          "thumb": "previews/61df7a3bd78d602e.webp",
           "files": [
             {
               "format": "PNG",
               "path": "logos/VOPA/sangli-zp/sangli-zp.png",
-              "bytes": 1585728,
-              "width": 1590,
-              "height": 1598
+              "bytes": 70973,
+              "width": 227,
+              "height": 229
             }
           ]
         }
