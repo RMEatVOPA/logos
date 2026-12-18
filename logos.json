@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T07:04:45+00:00",
-  "count": 30,
+  "generated_at": "2026-12-18T07:05:16+00:00",
+  "count": 29,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -277,34 +277,6 @@
               "bytes": 29286,
               "width": 323,
               "height": 141
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/morde",
-      "group": "VOPA",
-      "category": "Funder",
-      "name": "Morde",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 13,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/morde/morde.png",
-          "thumb": "previews/dae523d7e9e794e8.webp",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/morde/morde.png",
-              "bytes": 992198,
-              "width": 2834,
-              "height": 1040
             }
           ]
         }
