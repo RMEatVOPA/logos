@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:41:07+00:00",
+  "generated_at": "2026-12-18T06:40:16+00:00",
   "count": 30,
   "logos": [
     {
@@ -137,6 +137,13 @@
               "bytes": 1236487,
               "width": 1766,
               "height": 1766
+            },
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/SYM/sym.png",
+              "bytes": 130610,
+              "width": 489,
+              "height": 489
             }
           ]
         }
