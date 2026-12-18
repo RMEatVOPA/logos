@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:56:26+00:00",
+  "generated_at": "2026-12-18T06:57:04+00:00",
   "count": 30,
   "logos": [
     {
@@ -773,14 +773,14 @@
           "label": "Main",
           "dark_background": false,
           "preview": "logos/VOPA/satara-zp/satara-zp.png",
-          "thumb": "previews/6e4014ece684b52e.webp",
+          "thumb": "previews/39f16da9df2f0e91.webp",
           "files": [
             {
               "format": "PNG",
               "path": "logos/VOPA/satara-zp/satara-zp.png",
-              "bytes": 3879896,
-              "width": 1828,
-              "height": 1828
+              "bytes": 148474,
+              "width": 271,
+              "height": 271
             }
           ]
         }
