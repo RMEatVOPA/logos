@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Copied links (?view=image) skip the library page and show the logo straight away.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get("view") !== "image") return;
+    var bg = q.get("bg"), el = document.documentElement;
+    el.className += " img-view";
+    el.style.background = bg === "dark" ? "#000" : "#fff";
+  })();
+</script>
 <title>VOPA Logos Library</title>
-<link rel="icon" href="logos/VOPA/VOPA%20Circle(small)/VOPA%20circle%20logo.png">
+<link rel="icon" href="assets/vopa-badge.png">
+<link rel="preload" href="logos.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap"></noscript>
 <style>
   :root {
     --navy: #0f2347;
@@ -73,6 +85,8 @@
   .clear.show { display: flex; }
   .clear:hover { background: #e3e8ef; color: var(--ink); }
   .result { font-size: 12px; color: var(--muted); padding-left: 2px; min-height: 17px; }
+  .internal-note { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7584; padding-left: 2px; }
+  .internal-note svg { flex: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
@@ -198,6 +212,26 @@
   .dl:disabled { opacity: 1; }
   .dl .label { overflow: hidden; text-overflow: ellipsis; }
   @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Loading placeholder: soft shimmer until the logo has loaded, then a quick fade-in */
+  @keyframes shimmer { 0% { background-position: -280px 0; } 100% { background-position: 280px 0; } }
+  .preview::before {
+    content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .25s ease;
+    background: linear-gradient(90deg, #eef1f5 0%, #f8f9fb 40%, #eef1f5 80%); background-size: 560px 100%;
+  }
+  .preview.loading::before { opacity: 1; animation: shimmer 1.3s ease-in-out infinite; }
+  .preview .preview-img { opacity: 1; transition: opacity .25s ease, transform .3s ease; }
+  .preview.loading .preview-img { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .preview.loading::before { animation: none; } }
+
+  /* Copied-link view: hide the library page while the logo opens */
+  html.img-view body > * { display: none !important; }
+  html.img-view body.image-only > * { display: initial !important; }
+  html.img-view body:not(.image-only)::after {
+    content: ""; position: fixed; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+    border-radius: 50%; border: 3px solid rgba(127,127,127,.25); border-top-color: #0f2347;
+    animation: spin .8s linear infinite;
+  }
   .spin { animation: spin .8s linear infinite; flex: none; }
 
   @media (max-width: 600px) {
@@ -215,7 +249,7 @@
 <div class="stripe"><span></span><span></span><span></span><span></span></div>
 <header class="top">
   <div class="wrap">
-    <div class="badge"><img src="logos/VOPA/VOPA%20Circle(small)/VOPA%20circle%20logo.png" alt="VOPA"></div>
+    <div class="badge"><img src="assets/vopa-badge.webp" alt="VOPA" width="50" height="50" fetchpriority="high"></div>
     <div class="titles">
       <p class="eyebrow">Vowels of the People Association</p>
       <h1>Logos Library</h1>
@@ -232,6 +266,7 @@
         <button id="clear" class="clear" type="button" aria-label="Clear search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </label>
       <div id="result" class="result" aria-live="polite"></div>
+      <div class="internal-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>This platform is intended for internal use only</div>
     </div>
     <div id="groups" class="chips" role="group" aria-label="Filter by category"></div>
   </div>
@@ -245,7 +280,7 @@
   <div class="stripe"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
     <div class="f-brand">
-      <div class="f-badge"><img src="logos/VOPA/VOPA%20Circle(small)/VOPA%20circle%20logo.png" alt=""></div>
+      <div class="f-badge"><img src="assets/vopa-badge.webp" alt="" loading="lazy"></div>
       <div class="f-text">
         <span class="f-name">Vowels of the People Association</span>
         <span class="f-tag">Agitate · Educate · Ignite · Organize · Uplift</span>
@@ -417,9 +452,17 @@ function showVariant(card, l, j, bg) {
   card.querySelectorAll('[data-act="bg"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.bg === useBg));
   // Cards show the small preview (fast); downloads and links use the original files.
   const shown = v.thumb || v.preview;
+  prev.classList.add("loading");
   prev.querySelector(".preview-img").outerHTML = shown
-    ? `<img class="preview-img" src="${esc(shown)}" alt="${esc(l.name)} – ${esc(v.label)}" loading="lazy" decoding="async">`
+    ? `<img class="preview-img" src="${esc(shown)}" alt="${esc(l.name)} – ${esc(v.label)}" decoding="async"${+card.dataset.i < 12 ? ' fetchpriority="high"' : ' loading="lazy"'}>`
     : `<span class="preview-img no-preview">No preview (download to view)</span>`;
+  const pimg = prev.querySelector("img.preview-img");
+  if (!pimg || (pimg.complete && pimg.naturalWidth)) prev.classList.remove("loading");
+  else {
+    const done = () => prev.classList.remove("loading");
+    pimg.addEventListener("load", done, { once: true });
+    pimg.addEventListener("error", done, { once: true });
+  }
   const files = v.files.map(f => {
     const dims = f.width ? `${f.width}×${f.height}` : fmtBytes(f.bytes);
     if (f.format === "PNG") {
@@ -432,6 +475,15 @@ function showVariant(card, l, j, bg) {
   const sized = v.files.find(f => f.width);
   card.querySelector(".meta").textContent = sized ? `${sized.width} × ${sized.height} px` : "";
   paintBusy(card);   // keep "Preparing download…" if the card was redrawn mid-download
+}
+
+// After the first screen is ready, quietly fetch the remaining small previews
+// so logos further down are already there when the user scrolls.
+let warmed = false;
+function warmPreviews() {
+  if (warmed) return; warmed = true;
+  const go = () => state.data.forEach(l => (l.variants || []).forEach(v => { if (v.thumb) { const i = new Image(); i.decoding = "async"; i.src = v.thumb; } }));
+  if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 600);
 }
 
 function render() {
@@ -507,25 +559,38 @@ document.getElementById("q").addEventListener("keydown", e => {
 });
 
 function showImageOnly(logo, variant, bg) {
+  const v = logo.variants[variant];
+  const original = v.preview || v.files[0].path;      // full-quality file
+  const quick = v.thumb || original;                  // small preview, shown first
+  const sized = v.files.find(f => f.width);
   document.body.className = "image-only";
   document.body.innerHTML = "";
-  const image = document.createElement("img");
-  image.src = logo.variants[variant].preview || logo.variants[variant].files[0].path;
-  image.alt = logo.name;
   document.body.style.cssText = `
     margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: ${bg === "light" ? "#fff" : bg === "dark" ? "#000" : "white"};`;
+    background: ${bg === "dark" ? "#000" : "#fff"};`;
+  document.documentElement.style.background = bg === "dark" ? "#000" : "#fff";
   if (bg === "checker") {
     document.body.style.backgroundImage =
       "linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%)";
     document.body.style.backgroundSize = "20px 20px";
     document.body.style.backgroundPosition = "0 0,0 10px,10px -10px,-10px 0";
   }
+  const image = document.createElement("img");
+  image.alt = logo.name;
   image.style.cssText = "max-width: 100%; max-height: 100vh; object-fit: contain;";
+  if (sized) {   // keep the final size from the start, so nothing jumps when the original arrives
+    image.style.cssText += `width: min(100vw, ${sized.width}px, calc(100vh * ${sized.width} / ${sized.height})); height: auto; aspect-ratio: ${sized.width} / ${sized.height};`;
+  }
+  image.src = quick;
   document.body.appendChild(image);
+  if (quick !== original) {
+    const full = new Image();
+    full.onload = () => { image.src = original; };
+    full.src = original;
+  }
 }
 
-fetch("logos.json", { cache: "no-cache" })
+fetch("logos.json")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     state.data = d.logos || [];
@@ -540,8 +605,11 @@ fetch("logos.json", { cache: "no-cache" })
       if (logo && logo.variants[variant] && validBg) { showImageOnly(logo, variant, bg); return; }
     }
 
+    document.documentElement.classList.remove("img-view");
+    document.documentElement.style.background = "";
     renderGroups();
     render();
+    if (document.readyState === "complete") warmPreviews(); else addEventListener("load", warmPreviews);
 
     if (logoName) {
       const logoIndex = state.data.findIndex(l => l.name === logoName);
@@ -564,6 +632,7 @@ fetch("logos.json", { cache: "no-cache" })
     }
   })
   .catch(() => {
+    document.documentElement.classList.remove("img-view");
     document.getElementById("list").innerHTML =
       `<div class="empty"><b>Couldn't load the logo list</b>If you just added logos, wait a minute and refresh.</div>`;
   });
