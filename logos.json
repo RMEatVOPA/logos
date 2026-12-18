@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:50:07+00:00",
+  "generated_at": "2026-12-18T06:50:48+00:00",
   "count": 30,
   "logos": [
     {
@@ -268,15 +268,15 @@
           "variant": "main",
           "label": "Main",
           "dark_background": false,
-          "preview": "logos/VOPA/koita/koita.png",
-          "thumb": "previews/d3ca722baeac5d01.webp",
+          "preview": "logos/VOPA/koita/koita-foundation.png",
+          "thumb": "previews/3ee622d45c884ea3.webp",
           "files": [
             {
               "format": "PNG",
-              "path": "logos/VOPA/koita/koita.png",
-              "bytes": 1126370,
-              "width": 2756,
-              "height": 1200
+              "path": "logos/VOPA/koita/koita-foundation.png",
+              "bytes": 29286,
+              "width": 323,
+              "height": 141
             }
           ]
         }
