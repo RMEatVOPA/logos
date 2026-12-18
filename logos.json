@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:49:18+00:00",
-  "count": 29,
+  "generated_at": "2026-12-18T06:50:07+00:00",
+  "count": 30,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -619,6 +619,34 @@
       ]
     },
     {
+      "id": "VOPA/chandrapur-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Chandrapur Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 111,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
+          "thumb": "previews/a0793cc8f62ba660.webp",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
+              "bytes": 105286,
+              "width": 282,
+              "height": 282
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "VOPA/jalgaon-zp",
       "group": "VOPA",
       "category": "Government",
@@ -633,14 +661,14 @@
           "label": "Main",
           "dark_background": false,
           "preview": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
-          "thumb": "previews/dfaa7f2035a8c382.webp",
+          "thumb": "previews/e9babef67719f06b.webp",
           "files": [
             {
               "format": "PNG",
               "path": "logos/VOPA/jalgaon-zp/jalgaon-zp.png",
-              "bytes": 3887407,
-              "width": 2191,
-              "height": 1634
+              "bytes": 192586,
+              "width": 402,
+              "height": 298
             }
           ]
         }
