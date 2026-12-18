@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T07:03:57+00:00",
-  "count": 30,
+  "generated_at": "2026-12-18T07:04:28+00:00",
+  "count": 29,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -361,34 +361,6 @@
               "bytes": 18231,
               "width": 1322,
               "height": 317
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/csf",
-      "group": "VOPA",
-      "category": "Funder",
-      "name": "CSF",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 22,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/csf/csf.png",
-          "thumb": "previews/5b82017fb27c74af.webp",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/csf/csf.png",
-              "bytes": 476686,
-              "width": 1237,
-              "height": 1239
             }
           ]
         }
