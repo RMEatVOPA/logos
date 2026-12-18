@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:57:04+00:00",
-  "count": 30,
+  "generated_at": "2026-12-18T06:57:19+00:00",
+  "count": 29,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -781,34 +781,6 @@
               "bytes": 148474,
               "width": 271,
               "height": 271
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/thane-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Thane Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 117,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/thane-zp/thane-zp.png",
-          "thumb": "previews/b79122e0927b9057.webp",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/thane-zp/thane-zp.png",
-              "bytes": 924379,
-              "width": 863,
-              "height": 863
             }
           ]
         }
