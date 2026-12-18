@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:55:27+00:00",
-  "count": 29,
+  "generated_at": "2026-12-18T06:55:52+00:00",
+  "count": 30,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -305,6 +305,34 @@
               "bytes": 992198,
               "width": 2834,
               "height": 1040
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/nocil",
+      "group": "VOPA",
+      "category": "Funder",
+      "name": "NOCIL",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 14,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/nocil/nocil.png",
+          "thumb": "previews/f53b88f0ea9d3801.webp",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/nocil/nocil.png",
+              "bytes": 32805,
+              "width": 404,
+              "height": 225
             }
           ]
         }
