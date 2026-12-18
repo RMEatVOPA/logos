@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:58:29+00:00",
-  "count": 30,
+  "generated_at": "2026-12-18T07:03:09+00:00",
+  "count": 29,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -417,34 +417,6 @@
               "bytes": 41249,
               "width": 309,
               "height": 309
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/shikshanext",
-      "group": "VOPA",
-      "category": "Funder",
-      "name": "Shiksha Next",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 50,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/shikshanext/shikshanext.png",
-          "thumb": "previews/92ee43af53a59e53.webp",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/shikshanext/shikshanext.png",
-              "bytes": 786995,
-              "width": 2306,
-              "height": 482
             }
           ]
         }
