@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:48:57+00:00",
-  "count": 30,
+  "generated_at": "2026-12-18T06:49:18+00:00",
+  "count": 29,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -613,34 +613,6 @@
               "bytes": 137130,
               "width": 278,
               "height": 268
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "VOPA/chandrapur-zp",
-      "group": "VOPA",
-      "category": "Government",
-      "name": "Chandrapur Zilla Parishad (ZP)",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 111,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
-          "thumb": "previews/e61616f196aabadd.webp",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/chandrapur-zp/chandrapur-zp.png",
-              "bytes": 5559639,
-              "width": 2737,
-              "height": 2737
             }
           ]
         }
