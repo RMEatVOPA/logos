@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:48:39+00:00",
-  "count": 29,
+  "generated_at": "2026-12-18T06:48:57+00:00",
+  "count": 30,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -585,6 +585,34 @@
               "bytes": 1406285,
               "width": 1743,
               "height": 1743
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/beed-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Beed Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 110,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/beed-zp/beed-zp.png",
+          "thumb": "previews/7150c635ecf7d757.webp",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/beed-zp/beed-zp.png",
+              "bytes": 137130,
+              "width": 278,
+              "height": 268
             }
           ]
         }
