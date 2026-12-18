@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:51:33+00:00",
-  "count": 30,
+  "generated_at": "2026-12-18T06:52:48+00:00",
+  "count": 29,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -395,34 +395,6 @@
       ]
     },
     {
-      "id": "VOPA/myca",
-      "group": "VOPA",
-      "category": "Programme",
-      "name": "MYCA",
-      "program": "",
-      "notes": "",
-      "tags": [],
-      "order": 26,
-      "variants": [
-        {
-          "variant": "main",
-          "label": "Main",
-          "dark_background": false,
-          "preview": "logos/VOPA/myca/myca.png",
-          "thumb": "previews/eac210be5ea5953b.webp",
-          "files": [
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/myca/myca.png",
-              "bytes": 759656,
-              "width": 1849,
-              "height": 1849
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "VOPA/shikshanext",
       "group": "VOPA",
       "category": "Funder",
@@ -577,14 +549,14 @@
           "label": "Main",
           "dark_background": false,
           "preview": "logos/VOPA/mpsp/mpsp.png",
-          "thumb": "previews/c56c3bf544f7311b.webp",
+          "thumb": "previews/5f83a0ab1ae472fe.webp",
           "files": [
             {
               "format": "PNG",
               "path": "logos/VOPA/mpsp/mpsp.png",
-              "bytes": 1406285,
-              "width": 1743,
-              "height": 1743
+              "bytes": 63207,
+              "width": 284,
+              "height": 284
             }
           ]
         }
