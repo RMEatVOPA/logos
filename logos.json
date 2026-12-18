@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T06:57:57+00:00",
-  "count": 29,
+  "generated_at": "2026-12-18T06:58:29+00:00",
+  "count": 30,
   "logos": [
     {
       "id": "VOPA/VOPA",
@@ -808,6 +808,34 @@
               "path": "logos/VOPA/thane-zp/thane-zp.png",
               "bytes": 138226,
               "width": 272,
+              "height": 272
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VOPA/wardha-zp",
+      "group": "VOPA",
+      "category": "Government",
+      "name": "Wardha Zilla Parishad (ZP)",
+      "program": "",
+      "notes": "",
+      "tags": [],
+      "order": 118,
+      "variants": [
+        {
+          "variant": "main",
+          "label": "Main",
+          "dark_background": false,
+          "preview": "logos/VOPA/wardha-zp/wardha-zp.png",
+          "thumb": "previews/931f6cfb27c7f2c3.webp",
+          "files": [
+            {
+              "format": "PNG",
+              "path": "logos/VOPA/wardha-zp/wardha-zp.png",
+              "bytes": 141677,
+              "width": 278,
               "height": 272
             }
           ]
