@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T04:58:42+00:00",
+  "generated_at": "2026-12-21T04:59:07+00:00",
   "count": 30,
   "logos": [
     {
@@ -25,13 +25,6 @@
               "bytes": 124981,
               "width": 708,
               "height": 338
-            },
-            {
-              "format": "PNG",
-              "path": "logos/VOPA/VOPA/vopa-full-small.png",
-              "bytes": 131325,
-              "width": 620,
-              "height": 324
             }
           ]
         }
